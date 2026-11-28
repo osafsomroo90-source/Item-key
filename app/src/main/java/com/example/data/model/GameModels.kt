@@ -112,8 +112,6 @@ enum class StoreItemId {
     COINS_1000_IAP,
     COINS_5000_IAP,
     COINS_10000_IAP,
-    EXTRA_LIFE_1,
-    EXTRA_LIVES_3,
     HINT_1,
     HINTS_5,
     GOLDEN_MAGNIFIER,

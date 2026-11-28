@@ -177,10 +177,10 @@ fun MainMenuScreen(
 
                 // Title Header
                 Text(
-                    text = "Find The Difference",
+                    text = "SPOTORIA",
                     style = MaterialTheme.typography.displaySmall.copy(
                         color = DarkBrown,
-                        letterSpacing = 0.5.sp
+                        letterSpacing = 1.5.sp
                     )
                 )
                 Text(
@@ -298,7 +298,7 @@ fun MainMenuScreen(
                 ) {
                     MenuActionTile(
                         title = "Store",
-                        subtitle = "Lives, Hints & Themes",
+                        subtitle = "Hints & Upgrades",
                         icon = Icons.Default.Storefront,
                         badge = null,
                         onClick = onOpenStore,

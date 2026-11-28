@@ -6,7 +6,6 @@ import androidx.test.core.app.ApplicationProvider
 import com.example.data.local.GameDatabase
 import com.example.data.local.SettingsPreferences
 import com.example.data.model.DifficultyTier
-import com.example.data.model.StoreItemId
 import com.example.data.repository.GameRepository
 import com.example.data.repository.PurchaseOutcome
 import com.example.engine.LevelGenerator
@@ -29,10 +28,10 @@ import kotlin.math.hypot
 class ExampleRobolectricTest {
 
     @Test
-    fun `app name matches Find The Difference`() {
+    fun `app name matches SPOTORIA`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val appName = context.getString(R.string.app_name)
-        assertEquals("Find The Difference", appName)
+        assertEquals("SPOTORIA", appName)
     }
 
     @Test

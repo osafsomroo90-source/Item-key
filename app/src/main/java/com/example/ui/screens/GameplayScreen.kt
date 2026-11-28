@@ -1,9 +1,12 @@
 package com.example.ui.screens
 
 import android.graphics.Bitmap
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.exponentialDecay
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
@@ -14,6 +17,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculateCentroid
 import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.layout.Arrangement
@@ -44,10 +48,13 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -55,12 +62,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.positionChanged
+import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -72,7 +82,6 @@ import com.example.data.local.GameSettings
 import com.example.data.local.PlayerProfileEntity
 import com.example.data.model.ComparisonLayout
 import com.example.data.model.DifferencePoint
-import com.example.data.model.StoreItemId
 import com.example.ui.ActiveGameplayState
 import com.example.ui.DiscoveryBurst
 import com.example.ui.GameplayPhase
@@ -91,13 +100,73 @@ import com.example.ui.theme.LightIvory
 import com.example.ui.theme.MediumBrown
 import com.example.ui.theme.PureWhite
 import com.example.ui.theme.SoftBeige
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
-import java.util.Locale
+import kotlinx.coroutines.launch
+import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sin
+
+@Stable
+private class PhotoTransformState {
+    var scale by mutableFloatStateOf(1f)
+    var offset by mutableStateOf(Offset.Zero)
+    var activeJob: Job? = null
+
+    fun cancelAnimation() {
+        activeJob?.cancel()
+        activeJob = null
+    }
+
+    suspend fun animateReset() {
+        val startScale = scale
+        val startOffset = offset
+        if (startScale == 1f && startOffset == Offset.Zero) return
+        val animScale = Animatable(startScale)
+        val animOffset = Animatable(startOffset, Offset.VectorConverter)
+        coroutineScope {
+            launch {
+                animScale.animateTo(
+                    targetValue = 1f,
+                    animationSpec = tween(durationMillis = 220, easing = FastOutSlowInEasing)
+                ) {
+                    scale = value
+                }
+            }
+            launch {
+                animOffset.animateTo(
+                    targetValue = Offset.Zero,
+                    animationSpec = tween(durationMillis = 220, easing = FastOutSlowInEasing)
+                ) {
+                    offset = value
+                }
+            }
+        }
+        scale = 1f
+        offset = Offset.Zero
+    }
+
+    suspend fun animateFling(vx: Float, vy: Float, maxPanX: Float, maxPanY: Float) {
+        val animOffset = Animatable(offset, Offset.VectorConverter)
+        animOffset.updateBounds(
+            lowerBound = Offset(-maxPanX, -maxPanY),
+            upperBound = Offset(maxPanX, maxPanY)
+        )
+        animOffset.animateDecay(
+            initialVelocity = Offset(vx, vy),
+            animationSpec = exponentialDecay(frictionMultiplier = 2.6f)
+        ) {
+            offset = Offset(
+                value.x.coerceIn(-maxPanX, maxPanX),
+                value.y.coerceIn(-maxPanY, maxPanY)
+            )
+        }
+    }
+}
 
 @Composable
 fun GameplayScreen(
@@ -114,7 +183,6 @@ fun GameplayScreen(
     onOpenHintConfirm: () -> Unit,
     onDismissHintConfirm: () -> Unit,
     onConfirmHint: (Boolean) -> Unit,
-    onRestoreLife: (StoreItemId) -> Unit,
     onNextLevel: (Int) -> Unit,
     onOpenStore: () -> Unit,
     onToggleSound: (Boolean) -> Unit,
@@ -122,8 +190,9 @@ fun GameplayScreen(
     onExitToMenu: () -> Unit
 ) {
     val haptics = LocalHapticFeedback.current
-    var zoomScale by remember(state.levelSpec?.levelNumber) { mutableFloatStateOf(1f) }
-    var panOffset by remember(state.levelSpec?.levelNumber) { mutableStateOf(Offset.Zero) }
+    val scope = rememberCoroutineScope()
+    val transformState = remember(state.levelSpec?.levelNumber) { PhotoTransformState() }
+    val isZoomed by remember(transformState) { derivedStateOf { transformState.scale > 1.04f } }
     var visibleWrongTap by remember { mutableStateOf<WrongTapFeedback?>(null) }
 
     LaunchedEffect(state.wrongTap?.id) {
@@ -163,10 +232,12 @@ fun GameplayScreen(
                         tierColor = Color(spec.tier.badgeColorHex),
                         foundCount = foundCount,
                         totalDiffs = totalDiffs,
-                        isZoomed = zoomScale > 1.05f,
+                        isZoomed = isZoomed,
                         onResetZoom = {
-                            zoomScale = 1f
-                            panOffset = Offset.Zero
+                            transformState.cancelAnimation()
+                            transformState.activeJob = scope.launch {
+                                transformState.animateReset()
+                            }
                         },
                         onToggleLayout = onToggleLayout,
                         onPause = onPause
@@ -225,11 +296,9 @@ fun GameplayScreen(
                                 PuzzlePhotoPane(
                                     bitmap = orig,
                                     differences = spec.differences,
-                                    zoomScale = zoomScale,
-                                    panOffset = panOffset,
+                                    transformState = transformState,
                                     wrongTap = visibleWrongTap?.takeIf { !it.onModifiedPhoto },
                                     bursts = state.bursts,
-                                    onTransform = { z, p -> zoomScale = z; panOffset = p },
                                     onTapNorm = { nx, ny -> onPhotoTapped(nx, ny, false) },
                                     modifier = Modifier
                                         .weight(1f)
@@ -239,11 +308,9 @@ fun GameplayScreen(
                                 PuzzlePhotoPane(
                                     bitmap = mod,
                                     differences = spec.differences,
-                                    zoomScale = zoomScale,
-                                    panOffset = panOffset,
+                                    transformState = transformState,
                                     wrongTap = visibleWrongTap?.takeIf { it.onModifiedPhoto },
                                     bursts = state.bursts,
-                                    onTransform = { z, p -> zoomScale = z; panOffset = p },
                                     onTapNorm = { nx, ny -> onPhotoTapped(nx, ny, true) },
                                     modifier = Modifier
                                         .weight(1f)
@@ -259,11 +326,9 @@ fun GameplayScreen(
                                 PuzzlePhotoPane(
                                     bitmap = orig,
                                     differences = spec.differences,
-                                    zoomScale = zoomScale,
-                                    panOffset = panOffset,
+                                    transformState = transformState,
                                     wrongTap = visibleWrongTap?.takeIf { !it.onModifiedPhoto },
                                     bursts = state.bursts,
-                                    onTransform = { z, p -> zoomScale = z; panOffset = p },
                                     onTapNorm = { nx, ny -> onPhotoTapped(nx, ny, false) },
                                     modifier = Modifier
                                         .weight(1f)
@@ -273,11 +338,9 @@ fun GameplayScreen(
                                 PuzzlePhotoPane(
                                     bitmap = mod,
                                     differences = spec.differences,
-                                    zoomScale = zoomScale,
-                                    panOffset = panOffset,
+                                    transformState = transformState,
                                     wrongTap = visibleWrongTap?.takeIf { it.onModifiedPhoto },
                                     bursts = state.bursts,
-                                    onTransform = { z, p -> zoomScale = z; panOffset = p },
                                     onTapNorm = { nx, ny -> onPhotoTapped(nx, ny, true) },
                                     modifier = Modifier
                                         .weight(1f)
@@ -380,10 +443,8 @@ fun GameplayScreen(
                 is GameplayPhase.GameOver -> {
                     GameOverOverlay(
                         reason = phase.reason,
-                        profile = profile,
-                        onRestoreLife = onRestoreLife,
+                        lives = profile.lives,
                         onRetryLevel = { onRestart(spec?.levelNumber ?: profile.currentLevel) },
-                        onOpenStore = onOpenStore,
                         onMainMenu = onExitToMenu
                     )
                 }
@@ -499,20 +560,25 @@ private fun GameplayTopHud(
 private fun PuzzlePhotoPane(
     bitmap: Bitmap,
     differences: List<DifferencePoint>,
-    zoomScale: Float,
-    panOffset: Offset,
+    transformState: PhotoTransformState,
     wrongTap: WrongTapFeedback?,
     bursts: List<DiscoveryBurst>,
-    onTransform: (Float, Offset) -> Unit,
     onTapNorm: (Float, Float) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val hintPulse by rememberInfiniteTransition(label = "hint_target").animateFloat(
-        initialValue = 0.85f,
-        targetValue = 1.25f,
-        animationSpec = infiniteRepeatable(tween(650, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "hint_ring"
-    )
+    val scope = rememberCoroutineScope()
+    val cachedImageBitmap = remember(bitmap) { bitmap.asImageBitmap() }
+    val hasActiveHint = remember(differences) { differences.any { it.hintHighlighted } }
+    val hintPulse = if (hasActiveHint) {
+        rememberInfiniteTransition(label = "hint_target").animateFloat(
+            initialValue = 0.88f,
+            targetValue = 1.22f,
+            animationSpec = infiniteRepeatable(tween(650, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+            label = "hint_ring"
+        ).value
+    } else {
+        1f
+    }
 
     Surface(
         modifier = modifier,
@@ -538,64 +604,115 @@ private fun PuzzlePhotoPane(
             val fitScale = min(boxW / bmpW, boxH / bmpH)
             val imgW = bmpW * fitScale
             val imgH = bmpH * fitScale
-            val imgLeft = (boxW - imgW) / 2f
-            val imgTop = (boxH - imgH) / 2f
 
             val imgWidthDp = with(density) { imgW.toDp() }
             val imgHeightDp = with(density) { imgH.toDp() }
 
-            // Unified gesture handler: clean single taps AND smooth pinch-zoom/pan
+            // Zero-recomposition gesture handler: mutates PhotoTransformState read only inside graphicsLayer
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .pointerInput(zoomScale, panOffset, boxW, boxH, imgW, imgH) {
+                    .pointerInput(transformState, boxW, boxH, imgW, imgH) {
+                        val touchSlop = viewConfiguration.touchSlop
                         awaitEachGesture {
                             val firstDown = awaitFirstDown(requireUnconsumed = false)
+                            transformState.cancelAnimation()
+
+                            val velocityTracker = VelocityTracker()
                             var totalMove = 0f
-                            var multiTouch = false
-                            var curZoom = zoomScale
-                            var curPan = panOffset
+                            var pastTouchSlop = false
+                            var isMultiTouch = false
+                            var panAccum = Offset.Zero
+                            var zoomAccum = 1f
 
                             while (true) {
                                 val event = awaitPointerEvent()
-                                val pressedCount = event.changes.count { it.pressed }
-                                if (pressedCount >= 2) {
-                                    multiTouch = true
+                                val pressedChanges = event.changes.filter { it.pressed }
+                                if (pressedChanges.size >= 2) {
+                                    isMultiTouch = true
+                                    pastTouchSlop = true
                                 }
-                                if (multiTouch || curZoom > 1.03f) {
-                                    val zChange = event.calculateZoom()
-                                    val pChange = event.calculatePan()
-                                    if (zChange != 1f || pChange != Offset.Zero) {
-                                        val nextZoom = (curZoom * zChange).coerceIn(1f, 4f)
-                                        val maxPanX = ((boxW * nextZoom) - boxW).coerceAtLeast(0f) / 2f + imgW * 0.1f * (nextZoom - 1f)
-                                        val maxPanY = ((boxH * nextZoom) - boxH).coerceAtLeast(0f) / 2f + imgH * 0.1f * (nextZoom - 1f)
-                                        val rawPan = if (nextZoom <= 1.01f) Offset.Zero else curPan + pChange
-                                        val clampedPan = Offset(
-                                            rawPan.x.coerceIn(-maxPanX, maxPanX),
-                                            rawPan.y.coerceIn(-maxPanY, maxPanY)
-                                        )
-                                        curZoom = nextZoom
-                                        curPan = clampedPan
-                                        onTransform(curZoom, curPan)
+
+                                val curScale = transformState.scale
+                                val zChange = if (pressedChanges.size >= 2) event.calculateZoom() else 1f
+                                val pChange = event.calculatePan()
+
+                                if (!pastTouchSlop) {
+                                    zoomAccum *= zChange
+                                    panAccum += pChange
+                                    val zoomMotion = abs(1f - zoomAccum) * (min(boxW, boxH) * 0.25f)
+                                    val panMotion = panAccum.getDistance()
+                                    if (zoomMotion > touchSlop || (panMotion > touchSlop && (isMultiTouch || curScale > 1.02f))) {
+                                        pastTouchSlop = true
                                     }
                                 }
+
+                                if (pastTouchSlop && (isMultiTouch || curScale > 1.02f)) {
+                                    val nextScale = (curScale * zChange).coerceIn(1f, 4.5f)
+                                    val centroid = if (pressedChanges.size >= 2) {
+                                        event.calculateCentroid(useCurrent = false)
+                                    } else {
+                                        Offset.Unspecified
+                                    }
+                                    val boxCenter = Offset(boxW / 2f, boxH / 2f)
+
+                                    val rawOffset = if (nextScale <= 1.005f) {
+                                        Offset.Zero
+                                    } else if (centroid != Offset.Unspecified && zChange != 1f) {
+                                        val d = centroid - boxCenter
+                                        val ratio = nextScale / curScale
+                                        transformState.offset * ratio + d * (1f - ratio) + pChange
+                                    } else {
+                                        transformState.offset + pChange
+                                    }
+
+                                    val maxPanX = ((imgW * nextScale - boxW) / 2f).coerceAtLeast(0f)
+                                    val maxPanY = ((imgH * nextScale - boxH) / 2f).coerceAtLeast(0f)
+                                    transformState.scale = nextScale
+                                    transformState.offset = Offset(
+                                        rawOffset.x.coerceIn(-maxPanX, maxPanX),
+                                        rawOffset.y.coerceIn(-maxPanY, maxPanY)
+                                    )
+
+                                    if (pressedChanges.size == 1 && nextScale > 1.02f) {
+                                        val ch = pressedChanges.first()
+                                        velocityTracker.addPosition(ch.uptimeMillis, ch.position)
+                                    }
+                                    event.changes.forEach { if (it.positionChanged()) it.consume() }
+                                }
+
                                 event.changes.forEach { ch ->
                                     totalMove += hypot(
                                         (ch.position.x - ch.previousPosition.x).toDouble(),
                                         (ch.position.y - ch.previousPosition.y).toDouble()
                                     ).toFloat()
                                 }
-                                if (event.changes.none { it.pressed }) {
-                                    if (!multiTouch && totalMove < 18f) {
+
+                                if (pressedChanges.isEmpty()) {
+                                    if (!isMultiTouch && !pastTouchSlop && totalMove < touchSlop * 1.4f) {
                                         val tap = firstDown.position
-                                        val cx = boxW / 2f
-                                        val cy = boxH / 2f
-                                        val untransformedX = (tap.x - cx - curPan.x) / curZoom + cx
-                                        val untransformedY = (tap.y - cy - curPan.y) / curZoom + cy
-                                        val nx = (untransformedX - imgLeft) / imgW
-                                        val ny = (untransformedY - imgTop) / imgH
+                                        val s = transformState.scale
+                                        val o = transformState.offset
+                                        val nx = ((tap.x - boxW / 2f - o.x) / s + imgW / 2f) / imgW
+                                        val ny = ((tap.y - boxH / 2f - o.y) / s + imgH / 2f) / imgH
                                         if (nx in 0f..1f && ny in 0f..1f) {
                                             onTapNorm(nx, ny)
+                                        }
+                                    } else if (transformState.scale <= 1.04f) {
+                                        transformState.cancelAnimation()
+                                        transformState.activeJob = scope.launch {
+                                            transformState.animateReset()
+                                        }
+                                    } else if (!isMultiTouch && pastTouchSlop) {
+                                        val vel = velocityTracker.calculateVelocity()
+                                        val speed = hypot(vel.x.toDouble(), vel.y.toDouble())
+                                        if (speed > 140.0) {
+                                            val maxPanX = ((imgW * transformState.scale - boxW) / 2f).coerceAtLeast(0f)
+                                            val maxPanY = ((imgH * transformState.scale - boxH) / 2f).coerceAtLeast(0f)
+                                            transformState.cancelAnimation()
+                                            transformState.activeJob = scope.launch {
+                                                transformState.animateFling(vel.x, vel.y, maxPanX, maxPanY)
+                                            }
                                         }
                                     }
                                     break
@@ -609,16 +726,17 @@ private fun PuzzlePhotoPane(
                     modifier = Modifier
                         .size(imgWidthDp, imgHeightDp)
                         .graphicsLayer {
-                            scaleX = zoomScale
-                            scaleY = zoomScale
-                            translationX = panOffset.x
-                            translationY = panOffset.y
+                            scaleX = transformState.scale
+                            scaleY = transformState.scale
+                            translationX = transformState.offset.x
+                            translationY = transformState.offset.y
                         }
                 ) {
                     Image(
-                        bitmap = bitmap.asImageBitmap(),
+                        bitmap = cachedImageBitmap,
                         contentDescription = "Puzzle Photograph",
                         contentScale = ContentScale.FillBounds,
+                        filterQuality = FilterQuality.Medium,
                         modifier = Modifier.fillMaxSize()
                     )
 

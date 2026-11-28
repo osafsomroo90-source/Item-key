@@ -23,7 +23,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.MonetizationOn
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Search
@@ -55,7 +54,6 @@ import com.example.ui.theme.DarkBrown
 import com.example.ui.theme.DeepGold
 import com.example.ui.theme.EmeraldSuccess
 import com.example.ui.theme.Golden
-import com.example.ui.theme.HeartRuby
 import com.example.ui.theme.LightIvory
 import com.example.ui.theme.MediumBrown
 import com.example.ui.theme.PureWhite
@@ -128,8 +126,6 @@ fun StoreScreen(
                 items(coinItems, key = { it.id.name }) { item ->
                     val alreadyOwned = (item.id == StoreItemId.GOLDEN_MAGNIFIER && profile.hasGoldenMagnifier) ||
                         (item.id == StoreItemId.ROYAL_THEME && profile.hasRoyalTheme)
-                    val livesFull = (item.id == StoreItemId.EXTRA_LIFE_1 || item.id == StoreItemId.EXTRA_LIVES_3) &&
-                        profile.lives >= GameRepository.MAX_LIVES
                     val cost = item.coinCost ?: 0
                     val affordable = profile.coins >= cost
 
@@ -137,10 +133,9 @@ fun StoreScreen(
                         item = item,
                         buttonText = when {
                             alreadyOwned -> "Owned"
-                            livesFull -> "Full (5/5)"
                             else -> "${String.format(Locale.US, "%,d", cost)} Coins"
                         },
-                        enabled = !alreadyOwned && !livesFull && affordable,
+                        enabled = !alreadyOwned && affordable,
                         owned = alreadyOwned,
                         onClick = { onPurchaseItem(item.id, activity) }
                     )
@@ -190,16 +185,12 @@ private fun StoreItemRow(
     onClick: () -> Unit
 ) {
     val icon = when (item.id) {
-        StoreItemId.EXTRA_LIFE_1, StoreItemId.EXTRA_LIVES_3 -> Icons.Default.Favorite
         StoreItemId.HINT_1, StoreItemId.HINTS_5 -> Icons.Default.Search
         StoreItemId.GOLDEN_MAGNIFIER -> Icons.Default.AutoAwesome
         StoreItemId.ROYAL_THEME -> Icons.Default.Palette
         else -> Icons.Default.MonetizationOn
     }
-    val iconTint = when (item.id) {
-        StoreItemId.EXTRA_LIFE_1, StoreItemId.EXTRA_LIVES_3 -> HeartRuby
-        else -> PureWhite
-    }
+    val iconTint = PureWhite
 
     Surface(
         modifier = Modifier
@@ -220,10 +211,7 @@ private fun StoreItemRow(
                 modifier = Modifier
                     .size(48.dp)
                     .clip(CircleShape)
-                    .background(
-                        if (iconTint == HeartRuby) Brush.radialGradient(listOf(LightIvory, SoftBeige))
-                        else Brush.radialGradient(listOf(BrightGold, Golden, DeepGold))
-                    ),
+                    .background(Brush.radialGradient(listOf(BrightGold, Golden, DeepGold))),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(25.dp))

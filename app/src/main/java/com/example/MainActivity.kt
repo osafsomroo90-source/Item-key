@@ -191,7 +191,6 @@ class MainActivity : ComponentActivity() {
                                 onOpenHintConfirm = { viewModel.openHintConfirmation() },
                                 onDismissHintConfirm = { viewModel.dismissHintConfirmation() },
                                 onConfirmHint = { replenish -> viewModel.confirmUseHint(replenish) },
-                                onRestoreLife = { itemId -> viewModel.restoreLifeAndContinue(itemId) },
                                 onNextLevel = { nextLvl -> viewModel.startLevel(nextLvl) },
                                 onOpenStore = { navController.navigate(RouteStore) },
                                 onToggleSound = { viewModel.setSoundEnabled(it) },

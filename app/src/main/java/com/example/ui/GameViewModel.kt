@@ -439,25 +439,6 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         return repository.computeHintCost(_gameplay.value.hintsUsed, profile.value.hasGoldenMagnifier)
     }
 
-    fun restoreLifeAndContinue(itemId: StoreItemId = StoreItemId.EXTRA_LIFE_1) {
-        viewModelScope.launch {
-            val outcome = repository.purchaseStoreItemWithCoins(itemId)
-            when (outcome) {
-                is PurchaseOutcome.Success -> {
-                    audio.playCoin()
-                    val cur = _gameplay.value
-                    if (cur.levelSpec != null && cur.originalBitmap != null && cur.modifiedBitmap != null) {
-                        _gameplay.value = cur.copy(phase = GameplayPhase.Playing)
-                        startLevelTimer()
-                    } else {
-                        startLevel(profile.value.currentLevel)
-                    }
-                }
-                is PurchaseOutcome.Failure -> _toastMessages.emit(outcome.reason)
-            }
-        }
-    }
-
     fun purchaseStoreItem(itemId: StoreItemId, activity: Activity?) {
         val item = GameRepository.STORE_ITEMS.firstOrNull { it.id == itemId } ?: return
         if (item.iapProductId != null) {

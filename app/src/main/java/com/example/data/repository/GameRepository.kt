@@ -71,24 +71,6 @@ class GameRepository(
 
         val STORE_ITEMS = listOf(
             StoreItem(
-                id = StoreItemId.EXTRA_LIFE_1,
-                title = "1 Extra Life",
-                subtitle = "Restore 1 heart immediately",
-                coinCost = 2000,
-                iapProductId = null,
-                iapDisplayPrice = null,
-                badge = "POPULAR"
-            ),
-            StoreItem(
-                id = StoreItemId.EXTRA_LIVES_3,
-                title = "3 Extra Lives",
-                subtitle = "Bundle of 3 hearts (saves 1,000 coins)",
-                coinCost = 5000,
-                iapProductId = null,
-                iapDisplayPrice = null,
-                badge = "VALUE"
-            ),
-            StoreItem(
                 id = StoreItemId.HINT_1,
                 title = "1 Stored Hint",
                 subtitle = "Use anytime without escalating hint price",
@@ -367,11 +349,6 @@ class GameRepository(
         val current = syncDailyStateOnly()
 
         when (itemId) {
-            StoreItemId.EXTRA_LIFE_1, StoreItemId.EXTRA_LIVES_3 -> {
-                if (current.lives >= MAX_LIVES) {
-                    return PurchaseOutcome.Failure("Your lives are already full (5/5).")
-                }
-            }
             StoreItemId.GOLDEN_MAGNIFIER -> {
                 if (current.hasGoldenMagnifier) {
                     return PurchaseOutcome.Failure("Premium Golden Magnifier is already owned.")
@@ -390,22 +367,6 @@ class GameRepository(
         }
 
         val updated = when (itemId) {
-            StoreItemId.EXTRA_LIFE_1 -> {
-                val nl = min(MAX_LIVES, current.lives + 1)
-                current.copy(
-                    coins = current.coins - cost,
-                    lives = nl,
-                    lastLifeTimestampMs = 0L
-                )
-            }
-            StoreItemId.EXTRA_LIVES_3 -> {
-                val nl = min(MAX_LIVES, current.lives + 3)
-                current.copy(
-                    coins = current.coins - cost,
-                    lives = nl,
-                    lastLifeTimestampMs = 0L
-                )
-            }
             StoreItemId.HINT_1 -> {
                 prefs.replenishHints(1)
                 current.copy(coins = current.coins - cost)

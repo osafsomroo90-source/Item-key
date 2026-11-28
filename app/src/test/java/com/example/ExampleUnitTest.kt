@@ -126,7 +126,7 @@ class ExampleUnitTest {
         assertEquals(2000, base3)
         assertEquals(3, SettingsPreferences.DEFAULT_HINT_INVENTORY)
         assertTrue(SettingsPreferences.MAX_HINT_INVENTORY >= SettingsPreferences.DEFAULT_HINT_INVENTORY)
-        assertEquals(9, GameRepository.STORE_ITEMS.size)
+        assertEquals(7, GameRepository.STORE_ITEMS.size)
         assertEquals(12, GameRepository.ACHIEVEMENTS.size)
         assertEquals(7, GameRepository.DAILY_LOGIN_REWARDS.size)
     }

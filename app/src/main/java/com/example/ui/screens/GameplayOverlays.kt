@@ -63,7 +63,6 @@ import androidx.compose.ui.unit.sp
 import com.example.data.local.GameSettings
 import com.example.data.local.PlayerProfileEntity
 import com.example.data.model.ComparisonLayout
-import com.example.data.model.StoreItemId
 import com.example.data.repository.LevelCompletionResult
 import com.example.ui.components.CreamSecondaryButton
 import com.example.ui.components.GoldPrimaryButton
@@ -312,10 +311,8 @@ fun HintConfirmationDialog(
 @Composable
 fun GameOverOverlay(
     reason: String,
-    profile: PlayerProfileEntity,
-    onRestoreLife: (StoreItemId) -> Unit,
+    lives: Int,
     onRetryLevel: () -> Unit,
-    onOpenStore: () -> Unit,
     onMainMenu: () -> Unit
 ) {
     Box(
@@ -359,13 +356,13 @@ fun GameOverOverlay(
                 )
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    text = "All 5 hearts have been used. Continue with coins or retry this level with 5 fresh hearts!",
+                    text = "All 5 hearts have been used. Retry the level to start again with 5 fresh hearts!",
                     style = MaterialTheme.typography.bodyMedium.copy(color = MediumBrown),
                     textAlign = TextAlign.Center
                 )
 
                 Spacer(modifier = Modifier.height(14.dp))
-                LivesHeartsRow(lives = profile.lives)
+                LivesHeartsRow(lives = lives)
 
                 Spacer(modifier = Modifier.height(18.dp))
 
@@ -376,40 +373,13 @@ fun GameOverOverlay(
                     modifier = Modifier.fillMaxWidth(),
                     testTag = "game_over_retry_button"
                 )
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(10.dp))
                 CreamSecondaryButton(
-                    text = "Continue +1 Life (2,000 Coins)",
-                    icon = Icons.Default.Favorite,
-                    onClick = { onRestoreLife(StoreItemId.EXTRA_LIFE_1) },
-                    modifier = Modifier.fillMaxWidth(),
-                    testTag = "restore_1_life_button"
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                CreamSecondaryButton(
-                    text = "Continue +3 Lives (5,000 Coins)",
-                    icon = Icons.Default.MonetizationOn,
-                    onClick = { onRestoreLife(StoreItemId.EXTRA_LIVES_3) },
+                    text = "Main Menu",
+                    icon = Icons.Default.Home,
+                    onClick = onMainMenu,
                     modifier = Modifier.fillMaxWidth()
                 )
-
-                Spacer(modifier = Modifier.height(10.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    CreamSecondaryButton(
-                        text = "Store",
-                        icon = Icons.Default.Storefront,
-                        onClick = onOpenStore,
-                        modifier = Modifier.weight(1f)
-                    )
-                    CreamSecondaryButton(
-                        text = "Main Menu",
-                        icon = Icons.Default.Home,
-                        onClick = onMainMenu,
-                        modifier = Modifier.weight(1f)
-                    )
-                }
             }
         }
     }

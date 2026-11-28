@@ -97,21 +97,20 @@ fun SplashScreen(
                 verticalArrangement = Arrangement.Center
             ) {
                 Surface(
-                    modifier = Modifier.size(124.dp),
-                    shape = CircleShape,
+                    modifier = Modifier.size(148.dp),
+                    shape = RoundedCornerShape(30.dp),
                     color = DarkBrown,
                     border = BorderStroke(3.dp, Golden),
                     shadowElevation = 12.dp
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Image(
-                            painter = painterResource(id = R.drawable.ic_launcher_art_1795845788591),
-                            contentDescription = "Find The Difference Emblem",
+                            painter = painterResource(id = R.drawable.ic_spotoria_logo),
+                            contentDescription = "SPOTORIA Logo",
                             contentScale = ContentScale.Crop,
                             modifier = Modifier
                                 .fillMaxSize()
-                                .padding(6.dp)
-                                .clip(CircleShape)
+                                .clip(RoundedCornerShape(28.dp))
                         )
                     }
                 }
@@ -119,10 +118,10 @@ fun SplashScreen(
                 Spacer(modifier = Modifier.height(26.dp))
 
                 Text(
-                    text = "FIND THE\nDIFFERENCE",
+                    text = "SPOTORIA",
                     style = MaterialTheme.typography.displayLarge.copy(
                         color = DarkBrown,
-                        letterSpacing = 2.sp,
+                        letterSpacing = 3.sp,
                         lineHeight = 42.sp
                     ),
                     textAlign = TextAlign.Center,

@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Find The Difference"
+rootProject.name = "SPOTORIA"
 
 include(":app")
