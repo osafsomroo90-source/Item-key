@@ -1,0 +1,6 @@
+{
+  "name": "Find The Difference",
+  "description": "A luxury cream-and-gold photographic Spot the Difference puzzle game with 10,000 progressive levels, real photography, lives, hints, daily rewards, and an in-game store.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,524 @@
+[
+  {
+    "packId": "pack_streets",
+    "name": "European Streets & Plazas",
+    "description": "Historic cobblestone alleys and sunlit facades",
+    "photos": [
+      {
+        "id": "pack_streets_01",
+        "title": "At Oxford 2024 049",
+        "category": "Streets",
+        "artist": "Photograph by Mike Peel (www.mikepeel.net).",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/At_Oxford_2024_049.jpg/1920px-At_Oxford_2024_049.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_streets_02",
+        "title": "At Oxford 2024 050",
+        "category": "Streets",
+        "artist": "Photograph by Mike Peel (www.mikepeel.net).",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/At_Oxford_2024_050.jpg/1920px-At_Oxford_2024_050.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_streets_03",
+        "title": "Avenida de la Uni\u00f3n, Bucarest, Ruman\u00eda, 2016-05-29, DD 57",
+        "category": "Streets",
+        "artist": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Avenida_de_la_Uni%C3%B3n%2C_Bucarest%2C_Ruman%C3%ADa%2C_2016-05-29%2C_DD_57.jpg/1920px-Avenida_de_la_Uni%C3%B3n%2C_Bucarest%2C_Ruman%C3%ADa%2C_2016-05-29%2C_DD_57.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_streets_04",
+        "title": "Avenida de la Uni\u00f3n, Bucarest, Ruman\u00eda, 2016-05-29, DD 58",
+        "category": "Streets",
+        "artist": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Avenida_de_la_Uni%C3%B3n%2C_Bucarest%2C_Ruman%C3%ADa%2C_2016-05-29%2C_DD_58.jpg/1920px-Avenida_de_la_Uni%C3%B3n%2C_Bucarest%2C_Ruman%C3%ADa%2C_2016-05-29%2C_DD_58.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_streets_05",
+        "title": "Bouvines rue felix dehau",
+        "category": "Streets",
+        "artist": "Velvet",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Bouvines_rue_felix_dehau.jpg/1920px-Bouvines_rue_felix_dehau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_streets_06",
+        "title": "Breda Regentesseplein 2024-08-15",
+        "category": "Streets",
+        "artist": "Ren\u00e9e Kools",
+        "license": "CC BY 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Breda_Regentesseplein_2024-08-15.jpg/1920px-Breda_Regentesseplein_2024-08-15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_streets_07",
+        "title": "Breda Sint Janstraat zicht op de Grote Markt 2024-09-20",
+        "category": "Streets",
+        "artist": "Ren\u00e9e Kools",
+        "license": "CC BY 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Breda_Sint_Janstraat_zicht_op_de_Grote_Markt_2024-09-20.jpg/1920px-Breda_Sint_Janstraat_zicht_op_de_Grote_Markt_2024-09-20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_streets_08",
+        "title": "Brest Hohalia str 2023-02-28 2935",
+        "category": "Streets",
+        "artist": "Mike1979 Russia",
+        "license": "CC BY-SA 3.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Brest_Hohalia_str_2023-02-28_2935.jpg/1920px-Brest_Hohalia_str_2023-02-28_2935.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_streets_09",
+        "title": "Bukchon-ro 11-gil street with hanok houses and wooden gate in Bukchon ",
+        "category": "Streets",
+        "artist": "Basile Morin",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Bukchon-ro_11-gil_street_with_hanok_houses_and_wooden_gate_in_Bukchon_Hanok_Village_Seoul.jpg/1920px-Bukchon-ro_11-gil_street_with_hanok_houses_and_wooden_gate_in_Bukchon_Hanok_Village_Seoul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_streets_10",
+        "title": "Bukchon-ro 11-gil street with hanok houses in Bukchon Hanok Village Se",
+        "category": "Streets",
+        "artist": "Basile Morin",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Bukchon-ro_11-gil_street_with_hanok_houses_in_Bukchon_Hanok_Village_Seoul.jpg/1920px-Bukchon-ro_11-gil_street_with_hanok_houses_in_Bukchon_Hanok_Village_Seoul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      }
+    ]
+  },
+  {
+    "packId": "pack_gardens",
+    "name": "Botanical Gardens & Blooms",
+    "description": "Lush botanical paths and vibrant flora",
+    "photos": [
+      {
+        "id": "pack_gardens_01",
+        "title": "Calle de la Conciliaci\u00f3n, Ciudad del Vaticano, 2022-09-14, DD 01-03 HD",
+        "category": "Streets",
+        "artist": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Calle_de_la_Conciliaci%C3%B3n%2C_Ciudad_del_Vaticano%2C_2022-09-14%2C_DD_01-03_HDR.jpg/1920px-Calle_de_la_Conciliaci%C3%B3n%2C_Ciudad_del_Vaticano%2C_2022-09-14%2C_DD_01-03_HDR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_gardens_02",
+        "title": "Calle de San Jos\u00e9, San Juli\u00e1n, isla de Malta, Malta, 2021-08-25, DD 13",
+        "category": "Streets",
+        "artist": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Calle_de_San_Jos%C3%A9%2C_San_Juli%C3%A1n%2C_isla_de_Malta%2C_Malta%2C_2021-08-25%2C_DD_13.jpg/1920px-Calle_de_San_Jos%C3%A9%2C_San_Juli%C3%A1n%2C_isla_de_Malta%2C_Malta%2C_2021-08-25%2C_DD_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_gardens_03",
+        "title": "Chapelle armentieres rue marle",
+        "category": "Streets",
+        "artist": "Velvet",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Chapelle_armentieres_rue_marle.jpg/1920px-Chapelle_armentieres_rue_marle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_gardens_04",
+        "title": "Chinatown, Singapore (P1100986)",
+        "category": "Streets",
+        "artist": "Matti Blume",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Chinatown%2C_Singapore_%28P1100986%29.jpg/1920px-Chinatown%2C_Singapore_%28P1100986%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_gardens_05",
+        "title": "Colonia del Sacramento3 - Uruguay",
+        "category": "Streets",
+        "artist": "Diego Delso",
+        "license": "CC BY-SA 3.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Colonia_del_Sacramento3_-_Uruguay.jpg/1920px-Colonia_del_Sacramento3_-_Uruguay.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_gardens_06",
+        "title": "Addis Mercato, Ad\u00eds Abeba, Etiop\u00eda, 2024-01-19, DD 29",
+        "category": "Markets",
+        "artist": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Addis_Mercato%2C_Ad%C3%ADs_Abeba%2C_Etiop%C3%ADa%2C_2024-01-19%2C_DD_29.jpg/1920px-Addis_Mercato%2C_Ad%C3%ADs_Abeba%2C_Etiop%C3%ADa%2C_2024-01-19%2C_DD_29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_gardens_07",
+        "title": "Addis Mercato, Ad\u00eds Abeba, Etiop\u00eda, 2024-01-19, DD 31",
+        "category": "Markets",
+        "artist": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Addis_Mercato%2C_Ad%C3%ADs_Abeba%2C_Etiop%C3%ADa%2C_2024-01-19%2C_DD_31.jpg/1920px-Addis_Mercato%2C_Ad%C3%ADs_Abeba%2C_Etiop%C3%ADa%2C_2024-01-19%2C_DD_31.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_gardens_08",
+        "title": "Addis Mercato, Ad\u00eds Abeba, Etiop\u00eda, 2024-01-19, DD 32",
+        "category": "Markets",
+        "artist": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Addis_Mercato%2C_Ad%C3%ADs_Abeba%2C_Etiop%C3%ADa%2C_2024-01-19%2C_DD_32.jpg/1920px-Addis_Mercato%2C_Ad%C3%ADs_Abeba%2C_Etiop%C3%ADa%2C_2024-01-19%2C_DD_32.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_gardens_09",
+        "title": "Addis Mercato, Ad\u00eds Abeba, Etiop\u00eda, 2024-01-19, DD 33",
+        "category": "Markets",
+        "artist": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Addis_Mercato%2C_Ad%C3%ADs_Abeba%2C_Etiop%C3%ADa%2C_2024-01-19%2C_DD_33.jpg/1920px-Addis_Mercato%2C_Ad%C3%ADs_Abeba%2C_Etiop%C3%ADa%2C_2024-01-19%2C_DD_33.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_gardens_10",
+        "title": "Bourges - Halle Saint-Bonnet - 1",
+        "category": "Markets",
+        "artist": "Benjamin Smith",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Bourges_-_Halle_Saint-Bonnet_-_1.jpg/1920px-Bourges_-_Halle_Saint-Bonnet_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      }
+    ]
+  },
+  {
+    "packId": "pack_harbors",
+    "name": "Harbors & Coastal Towns",
+    "description": "Boats, waterfront docks, and sea vistas",
+    "photos": [
+      {
+        "id": "pack_harbors_01",
+        "title": "Bourges - Halle Saint-Bonnet - 2",
+        "category": "Markets",
+        "artist": "Benjamin Smith",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Bourges_-_Halle_Saint-Bonnet_-_2.jpg/1920px-Bourges_-_Halle_Saint-Bonnet_-_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_harbors_02",
+        "title": "Cahors - Halle aux grains - 3",
+        "category": "Markets",
+        "artist": "Benjamin Smith",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Cahors_-_Halle_aux_grains_-_3.jpg/1920px-Cahors_-_Halle_aux_grains_-_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_harbors_03",
+        "title": "Chacha in Mtskheta",
+        "category": "Markets",
+        "artist": "Bernard Gagnon",
+        "license": "CC BY 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Chacha_in_Mtskheta.jpg/1920px-Chacha_in_Mtskheta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_harbors_04",
+        "title": "Covered market in Villefranche-de-Rouergue",
+        "category": "Markets",
+        "artist": "Krzysztof Golik",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Covered_market_in_Villefranche-de-Rouergue.jpg/1920px-Covered_market_in_Villefranche-de-Rouergue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_harbors_05",
+        "title": "Gesundes Leben 002 2014 03 19",
+        "category": "Markets",
+        "artist": "Friedrich Haag",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Gesundes_Leben_002_2014_03_19.jpg/1920px-Gesundes_Leben_002_2014_03_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_harbors_06",
+        "title": "Gramat - Halle - 01",
+        "category": "Markets",
+        "artist": "Benjamin Smith",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Gramat_-_Halle_-_01.jpg/1920px-Gramat_-_Halle_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_harbors_07",
+        "title": "Gramat - Halle - 03",
+        "category": "Markets",
+        "artist": "Benjamin Smith",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Gramat_-_Halle_-_03.jpg/1920px-Gramat_-_Halle_-_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_harbors_08",
+        "title": "Gramat - Halle - 04",
+        "category": "Markets",
+        "artist": "Benjamin Smith",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Gramat_-_Halle_-_04.jpg/1920px-Gramat_-_Halle_-_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_harbors_09",
+        "title": "Gran Bazar, Estambul, Turqu\u00eda, 2024-09-29, DD 18",
+        "category": "Markets",
+        "artist": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Gran_Bazar%2C_Estambul%2C_Turqu%C3%ADa%2C_2024-09-29%2C_DD_18.jpg/1920px-Gran_Bazar%2C_Estambul%2C_Turqu%C3%ADa%2C_2024-09-29%2C_DD_18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_harbors_10",
+        "title": "Green Market, Almaty",
+        "category": "Markets",
+        "artist": "Bgag",
+        "license": "CC0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Green_Market%2C_Almaty.jpg/1920px-Green_Market%2C_Almaty.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      }
+    ]
+  },
+  {
+    "packId": "pack_markets",
+    "name": "Markets & Culinary Scenes",
+    "description": "Bustling stalls, spices, and artisan food",
+    "photos": [
+      {
+        "id": "pack_markets_01",
+        "title": "Gwangjang Market, Seoul 02",
+        "category": "Markets",
+        "artist": "Bgag",
+        "license": "CC0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Gwangjang_Market%2C_Seoul_02.jpg/1920px-Gwangjang_Market%2C_Seoul_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_markets_02",
+        "title": "Jagalchi Market 01",
+        "category": "Markets",
+        "artist": "Bernard Gagnon",
+        "license": "CC0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Jagalchi_Market_01.jpg/1920px-Jagalchi_Market_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_markets_03",
+        "title": "Jagalchi Market 02",
+        "category": "Markets",
+        "artist": "Bernard Gagnon",
+        "license": "CC0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Jagalchi_Market_02.jpg/1920px-Jagalchi_Market_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_markets_04",
+        "title": "Arlee (MT, USA), Garden of One Thousand Buddhas -- 2022 -- 2340",
+        "category": "Gardens",
+        "artist": "Dietmar Rabich",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Arlee_%28MT%2C_USA%29%2C_Garden_of_One_Thousand_Buddhas_--_2022_--_2340.jpg/1920px-Arlee_%28MT%2C_USA%29%2C_Garden_of_One_Thousand_Buddhas_--_2022_--_2340.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_markets_05",
+        "title": "Arlee (MT, USA), Garden of One Thousand Buddhas -- 2022 -- 2345",
+        "category": "Gardens",
+        "artist": "Dietmar Rabich",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Arlee_%28MT%2C_USA%29%2C_Garden_of_One_Thousand_Buddhas_--_2022_--_2345.jpg/1920px-Arlee_%28MT%2C_USA%29%2C_Garden_of_One_Thousand_Buddhas_--_2022_--_2345.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_markets_06",
+        "title": "Armstrong Park, New Orleans, USA1",
+        "category": "Gardens",
+        "artist": "Diego Delso",
+        "license": "CC BY-SA 3.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Armstrong_Park%2C_New_Orleans%2C_USA1.jpg/1920px-Armstrong_Park%2C_New_Orleans%2C_USA1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_markets_07",
+        "title": "Botanical Garden of Brussels during golden hour (DSCF8171)",
+        "category": "Gardens",
+        "artist": "Trougnouf (Benoit Brummer)",
+        "license": "CC BY 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Botanical_Garden_of_Brussels_during_golden_hour_%28DSCF8171%29.jpg/1920px-Botanical_Garden_of_Brussels_during_golden_hour_%28DSCF8171%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_markets_08",
+        "title": "Buseoksa Temple 02",
+        "category": "Gardens",
+        "artist": "Bernard Gagnon",
+        "license": "CC0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Buseoksa_Temple_02.jpg/1920px-Buseoksa_Temple_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_markets_09",
+        "title": "Cape Town (ZA), Centre for the Book -- 2024 -- 3459",
+        "category": "Gardens",
+        "artist": "Dietmar Rabich",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Cape_Town_%28ZA%29%2C_Centre_for_the_Book_--_2024_--_3459.jpg/1920px-Cape_Town_%28ZA%29%2C_Centre_for_the_Book_--_2024_--_3459.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_markets_10",
+        "title": "Cape Town (ZA), Centre for the Book -- 2024 -- 3461",
+        "category": "Gardens",
+        "artist": "Dietmar Rabich",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Cape_Town_%28ZA%29%2C_Centre_for_the_Book_--_2024_--_3461.jpg/1920px-Cape_Town_%28ZA%29%2C_Centre_for_the_Book_--_2024_--_3461.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      }
+    ]
+  },
+  {
+    "packId": "pack_heritage",
+    "name": "Castles, Bridges & Museums",
+    "description": "Timeless landmarks and gallery halls",
+    "photos": [
+      {
+        "id": "pack_heritage_01",
+        "title": "Cape Town (ZA), Company's Garden -- 2024 -- 3457",
+        "category": "Gardens",
+        "artist": "Dietmar Rabich",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Cape_Town_%28ZA%29%2C_Company%27s_Garden_--_2024_--_3457.jpg/1920px-Cape_Town_%28ZA%29%2C_Company%27s_Garden_--_2024_--_3457.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_heritage_02",
+        "title": "Cape Town (ZA), Company's Garden, Gun Memorial -- 2024 -- 3453",
+        "category": "Gardens",
+        "artist": "Dietmar Rabich",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Cape_Town_%28ZA%29%2C_Company%27s_Garden%2C_Gun_Memorial_--_2024_--_3453.jpg/1920px-Cape_Town_%28ZA%29%2C_Company%27s_Garden%2C_Gun_Memorial_--_2024_--_3453.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_heritage_03",
+        "title": "Cape Town (ZA), Government Avenue -- 2024 -- 3441",
+        "category": "Gardens",
+        "artist": "Dietmar Rabich",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Cape_Town_%28ZA%29%2C_Government_Avenue_--_2024_--_3441.jpg/1920px-Cape_Town_%28ZA%29%2C_Government_Avenue_--_2024_--_3441.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_heritage_04",
+        "title": "Cape Town (ZA), Iziko South African National Gallery -- 2024 -- 3454",
+        "category": "Gardens",
+        "artist": "Dietmar Rabich",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Cape_Town_%28ZA%29%2C_Iziko_South_African_National_Gallery_--_2024_--_3454.jpg/1920px-Cape_Town_%28ZA%29%2C_Iziko_South_African_National_Gallery_--_2024_--_3454.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_heritage_05",
+        "title": "Castillo de Bratislava, Eslovaquia, 2020-02-01, DD 70",
+        "category": "Gardens",
+        "artist": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Castillo_de_Bratislava%2C_Eslovaquia%2C_2020-02-01%2C_DD_70.jpg/1920px-Castillo_de_Bratislava%2C_Eslovaquia%2C_2020-02-01%2C_DD_70.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_heritage_06",
+        "title": "Chinese tuin Het Verborgen Rijk van Ming in de (Hortus Haren Groningen",
+        "category": "Gardens",
+        "artist": "Agnes Monkelbaan",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Chinese_tuin_Het_Verborgen_Rijk_van_Ming_in_de_%28Hortus_Haren_Groningen%29_06-04-2026._%28actm.%29_01.jpg/1920px-Chinese_tuin_Het_Verborgen_Rijk_van_Ming_in_de_%28Hortus_Haren_Groningen%29_06-04-2026._%28actm.%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_heritage_07",
+        "title": "Chinese tuin Het Verborgen Rijk van Ming in de (Hortus Haren Groningen",
+        "category": "Gardens",
+        "artist": "Agnes Monkelbaan",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Chinese_tuin_Het_Verborgen_Rijk_van_Ming_in_de_%28Hortus_Haren_Groningen%29_06-04-2026._%28actm.%29_02.jpg/1920px-Chinese_tuin_Het_Verborgen_Rijk_van_Ming_in_de_%28Hortus_Haren_Groningen%29_06-04-2026._%28actm.%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_heritage_08",
+        "title": "Adelaide (AU), Barr Smith Library -- 2019 -- 0677",
+        "category": "Libraries",
+        "artist": "Dietmar Rabich",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Adelaide_%28AU%29%2C_Barr_Smith_Library_--_2019_--_0677.jpg/1920px-Adelaide_%28AU%29%2C_Barr_Smith_Library_--_2019_--_0677.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_heritage_09",
+        "title": "Allegany County Library MD1",
+        "category": "Libraries",
+        "artist": "Acroterion",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Allegany_County_Library_MD1.jpg/1920px-Allegany_County_Library_MD1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_heritage_10",
+        "title": "Allemans 24 Biblioth\u00e8que municipale 2013",
+        "category": "Libraries",
+        "artist": "JLPC",
+        "license": "CC BY-SA 3.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Allemans_24_Biblioth%C3%A8que_municipale_2013.jpg/1920px-Allemans_24_Biblioth%C3%A8que_municipale_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      }
+    ]
+  },
+  {
+    "packId": "pack_wonders",
+    "name": "Grand Scenic Collection",
+    "description": "Curated high-detail photography scenes",
+    "photos": [
+      {
+        "id": "pack_wonders_01",
+        "title": "At At Santa Cruz de Tenerife 2023 151",
+        "category": "Libraries",
+        "artist": "Photograph by Mike Peel (www.mikepeel.net).",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/At_At_Santa_Cruz_de_Tenerife_2023_151.jpg/1920px-At_At_Santa_Cruz_de_Tenerife_2023_151.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_wonders_02",
+        "title": "At New York City 2023 124",
+        "category": "Libraries",
+        "artist": "Photograph by Mike Peel (www.mikepeel.net).",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/At_New_York_City_2023_124.jpg/1920px-At_New_York_City_2023_124.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_wonders_03",
+        "title": "At Oxford 2024 044",
+        "category": "Libraries",
+        "artist": "Photograph by Mike Peel (www.mikepeel.net).",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/At_Oxford_2024_044.jpg/1920px-At_Oxford_2024_044.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_wonders_04",
+        "title": "Bayliss Carnegie Library (April 2023)-3563",
+        "category": "Libraries",
+        "artist": "Frank Schulenburg",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Bayliss_Carnegie_Library_%28April_2023%29-3563.jpg/1920px-Bayliss_Carnegie_Library_%28April_2023%29-3563.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_wonders_05",
+        "title": "Biblioteca Nacional de Espa\u00f1a - 17",
+        "category": "Libraries",
+        "artist": "Carlos Delgado",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Biblioteca_Nacional_de_Espa%C3%B1a_-_17.jpg/1920px-Biblioteca_Nacional_de_Espa%C3%B1a_-_17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_wonders_06",
+        "title": "Biblioteca, Zagreb, Croacia, 2014-04-13, DD 01",
+        "category": "Libraries",
+        "artist": "Diego Delso",
+        "license": "CC BY-SA 3.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Biblioteca%2C_Zagreb%2C_Croacia%2C_2014-04-13%2C_DD_01.JPG/1920px-Biblioteca%2C_Zagreb%2C_Croacia%2C_2014-04-13%2C_DD_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_wonders_07",
+        "title": "Bibliothek der Hochschule Regensburg",
+        "category": "Libraries",
+        "artist": "High Contrast",
+        "license": "CC BY 3.0 de",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Bibliothek_der_Hochschule_Regensburg.jpg/1920px-Bibliothek_der_Hochschule_Regensburg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_wonders_08",
+        "title": "Biblioth\u00e8que Daniel Pennac (Ibos, Hautes-Pyr\u00e9n\u00e9es, France)",
+        "category": "Libraries",
+        "artist": "Florent P\u00e9cassou",
+        "license": "CC BY-SA 3.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Biblioth%C3%A8que_Daniel_Pennac_%28Ibos%2C_Hautes-Pyr%C3%A9n%C3%A9es%2C_France%29.JPG/1920px-Biblioth%C3%A8que_Daniel_Pennac_%28Ibos%2C_Hautes-Pyr%C3%A9n%C3%A9es%2C_France%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_wonders_09",
+        "title": "2018-12-20-Turkish pastry with cream filling-1253",
+        "category": "Food",
+        "artist": "Superbass",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/2018-12-20-Turkish_pastry_with_cream_filling-1253.jpg/1920px-2018-12-20-Turkish_pastry_with_cream_filling-1253.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "pack_wonders_10",
+        "title": "A-Zhu Peanut Ice Cream Roll, Jiufen Old Street, 2024",
+        "category": "Food",
+        "artist": "Another Believer",
+        "license": "CC BY-SA 4.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/A-Zhu_Peanut_Ice_Cream_Roll%2C_Jiufen_Old_Street%2C_2024.jpg/1920px-A-Zhu_Peanut_Ice_Cream_Roll%2C_Jiufen_Old_Street%2C_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      }
+    ]
+  }
+]
