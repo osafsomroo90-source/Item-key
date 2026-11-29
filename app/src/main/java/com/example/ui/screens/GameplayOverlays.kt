@@ -28,16 +28,12 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.MonetizationOn
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarOutline
-import androidx.compose.material.icons.filled.Storefront
 import androidx.compose.material.icons.filled.SwapVert
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -45,7 +41,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -53,15 +48,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.data.local.GameSettings
-import com.example.data.local.PlayerProfileEntity
 import com.example.data.model.ComparisonLayout
 import com.example.data.repository.LevelCompletionResult
 import com.example.ui.components.CreamSecondaryButton
@@ -206,109 +198,6 @@ fun PauseMenuOverlay(
 }
 
 @Composable
-fun HintConfirmationDialog(
-    profile: PlayerProfileEntity,
-    hintInventory: Int,
-    nextCoinCost: Int,
-    onUseInventoryHint: () -> Unit,
-    onReplenishAndUseHint: () -> Unit,
-    onOpenStore: () -> Unit,
-    onDismiss: () -> Unit
-) {
-    val hasInventory = hintInventory > 0
-    val canAffordReplenish = profile.coins >= nextCoinCost
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = LightIvory,
-        icon = {
-            Box(
-                modifier = Modifier
-                    .size(54.dp)
-                    .clip(CircleShape)
-                    .background(Brush.radialGradient(listOf(BrightGold, Golden, DeepGold))),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(Icons.Default.Search, contentDescription = null, tint = PureWhite, modifier = Modifier.size(28.dp))
-            }
-        },
-        title = {
-            Text(
-                text = if (hasInventory) "Use 1 Hint?" else "Hint Inventory Empty",
-                style = MaterialTheme.typography.titleLarge.copy(color = DarkBrown),
-                textAlign = TextAlign.Center
-            )
-        },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(
-                    text = if (hasInventory) {
-                        "Highlights one undiscovered difference on the photographs using 1 hint from your inventory."
-                    } else {
-                        "Your hint inventory is empty. Replenish hints with coins or visit the Store."
-                    },
-                    style = MaterialTheme.typography.bodyMedium.copy(color = MediumBrown)
-                )
-                Surface(
-                    shape = RoundedCornerShape(14.dp),
-                    color = PureWhite,
-                    border = BorderStroke(1.dp, Golden.copy(alpha = 0.45f))
-                ) {
-                    Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(
-                            text = "Available Hints: $hintInventory",
-                            style = MaterialTheme.typography.labelLarge.copy(color = DarkBrown)
-                        )
-                        Text(
-                            text = "Coin Balance: ${String.format(Locale.US, "%,d", profile.coins)} Coins" +
-                                if (!hasInventory) "  •  Replenish 1 Hint: ${String.format(Locale.US, "%,d", nextCoinCost)}" else "",
-                            style = MaterialTheme.typography.bodySmall.copy(color = MediumBrown)
-                        )
-                    }
-                }
-                if (!hasInventory && !canAffordReplenish) {
-                    Text(
-                        text = "Not enough coins to replenish a hint.",
-                        style = MaterialTheme.typography.labelMedium.copy(color = CrimsonError)
-                    )
-                }
-            }
-        },
-        confirmButton = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (hasInventory) {
-                    GoldPrimaryButton(
-                        text = "Highlight 1 Difference (1 Hint)",
-                        onClick = onUseInventoryHint,
-                        modifier = Modifier.fillMaxWidth(),
-                        testTag = "confirm_stored_hint_btn"
-                    )
-                } else if (canAffordReplenish) {
-                    GoldPrimaryButton(
-                        text = "Replenish & Use (${String.format(Locale.US, "%,d", nextCoinCost)} Coins)",
-                        onClick = onReplenishAndUseHint,
-                        modifier = Modifier.fillMaxWidth(),
-                        testTag = "confirm_coin_hint_btn"
-                    )
-                } else {
-                    GoldPrimaryButton(
-                        text = "Visit Store",
-                        icon = Icons.Default.Storefront,
-                        onClick = onOpenStore,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text("Cancel", color = DarkBrown)
-            }
-        }
-    )
-}
-
-@Composable
 fun GameOverOverlay(
     reason: String,
     lives: Int,
@@ -388,6 +277,7 @@ fun GameOverOverlay(
 @Composable
 fun LevelCompletedOverlay(
     result: LevelCompletionResult,
+    isPreparingNextLevel: Boolean,
     onNextLevel: () -> Unit,
     onReplayLevel: () -> Unit,
     onMainMenu: () -> Unit
@@ -493,8 +383,13 @@ fun LevelCompletedOverlay(
                 Spacer(modifier = Modifier.height(18.dp))
 
                 GoldPrimaryButton(
-                    text = "Next Level (${result.nextLevelUnlocked})",
+                    text = if (isPreparingNextLevel) {
+                        "Preparing Level ${result.nextLevelUnlocked}..."
+                    } else {
+                        "Next Level (${result.nextLevelUnlocked})"
+                    },
                     icon = Icons.AutoMirrored.Filled.ArrowForward,
+                    enabled = !isPreparingNextLevel,
                     onClick = onNextLevel,
                     modifier = Modifier.fillMaxWidth(),
                     testTag = "next_level_button"

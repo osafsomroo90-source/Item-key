@@ -173,16 +173,14 @@ fun GameplayScreen(
     state: ActiveGameplayState,
     profile: PlayerProfileEntity,
     settings: GameSettings,
-    hintInventory: Int,
-    nextHintCoinCost: Int,
+    isOnline: Boolean,
     onPhotoTapped: (Float, Float, Boolean) -> Unit,
     onToggleLayout: () -> Unit,
     onPause: () -> Unit,
     onResume: () -> Unit,
     onRestart: (Int) -> Unit,
-    onOpenHintConfirm: () -> Unit,
-    onDismissHintConfirm: () -> Unit,
-    onConfirmHint: (Boolean) -> Unit,
+    onRequestFreeHint: () -> Unit,
+    onCancelPendingHintAd: () -> Unit,
     onNextLevel: (Int) -> Unit,
     onOpenStore: () -> Unit,
     onToggleSound: (Boolean) -> Unit,
@@ -396,34 +394,54 @@ fun GameplayScreen(
                             }
                         }
 
-                        val hintBadge = if (hintInventory > 0) {
-                            "$hintInventory Hints"
-                        } else {
-                            "Replenish"
+                        val hintBadge = when {
+                            state.isLoadingHintAd -> "Loading..."
+                            isOnline -> "Free Hint"
+                            else -> "Offline"
                         }
                         RoundHintMagnifierButton(
                             costLabel = hintBadge,
                             hasGoldenMagnifier = profile.hasGoldenMagnifier,
-                            onClick = onOpenHintConfirm
+                            onClick = onRequestFreeHint
                         )
                     }
                 }
             }
 
-            // OVERLAYS
-            if (state.showHintConfirmation) {
-                HintConfirmationDialog(
-                    profile = profile,
-                    hintInventory = hintInventory,
-                    nextCoinCost = nextHintCoinCost,
-                    onUseInventoryHint = { onConfirmHint(false) },
-                    onReplenishAndUseHint = { onConfirmHint(true) },
-                    onOpenStore = {
-                        onDismissHintConfirm()
-                        onOpenStore()
-                    },
-                    onDismiss = onDismissHintConfirm
-                )
+            if (state.isLoadingHintAd) {
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = DarkBrown.copy(alpha = 0.9f),
+                    shadowElevation = 6.dp,
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .padding(top = 74.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Text(
+                            text = "Loading Free Hint Ad...",
+                            style = MaterialTheme.typography.labelLarge.copy(color = LightIvory)
+                        )
+                        Surface(
+                            shape = RoundedCornerShape(50),
+                            color = Golden,
+                            onClick = onCancelPendingHintAd
+                        ) {
+                            Text(
+                                text = "Cancel",
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    color = DarkBrown,
+                                    fontWeight = FontWeight.Bold
+                                ),
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                            )
+                        }
+                    }
+                }
             }
 
             when (val phase = state.phase) {
@@ -451,6 +469,7 @@ fun GameplayScreen(
                 is GameplayPhase.Completed -> {
                     LevelCompletedOverlay(
                         result = phase.result,
+                        isPreparingNextLevel = state.isPreparingNextLevel,
                         onNextLevel = { onNextLevel(phase.result.nextLevelUnlocked) },
                         onReplayLevel = { onRestart(phase.result.levelNumber) },
                         onMainMenu = onExitToMenu

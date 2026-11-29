@@ -1,19 +1,43 @@
 package com.example
 
-import com.example.data.local.SettingsPreferences
 import com.example.data.model.DifficultyTier
 import com.example.data.model.PhotoEntry
 import com.example.data.model.PuzzlePack
 import com.example.data.repository.GameRepository
+import com.example.engine.AdFlowPolicy
+import com.example.engine.AdMobConfig
+import com.example.engine.ConnectivityChecker
 import com.example.engine.LevelGenerator
+import com.example.engine.NetworkStatus
+import com.example.engine.NetworkTransport
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 import kotlin.math.hypot
 
 class ExampleUnitTest {
+
+    private class FakeConnectivityChecker(
+        connected: Boolean,
+        transport: NetworkTransport = if (connected) NetworkTransport.WIFI else NetworkTransport.NONE
+    ) : ConnectivityChecker {
+        private val _status = MutableStateFlow(NetworkStatus(connected, transport))
+        override val status: StateFlow<NetworkStatus> = _status
+        private var online = connected
+
+        fun setConnection(connected: Boolean, transport: NetworkTransport) {
+            online = connected
+            _status.value = NetworkStatus(connected, transport)
+        }
+
+        override fun isOnlineNow(): Boolean = online
+    }
 
     private val json = Json { ignoreUnknownKeys = true }
 
@@ -117,17 +141,76 @@ class ExampleUnitTest {
     }
 
     @Test
-    fun `store items and hint escalation pricing match rules`() {
-        val base1 = 500 * (1 shl 0)
-        val base2 = 500 * (1 shl 1)
-        val base3 = 500 * (1 shl 2)
-        assertEquals(500, base1)
-        assertEquals(1000, base2)
-        assertEquals(2000, base3)
-        assertEquals(3, SettingsPreferences.DEFAULT_HINT_INVENTORY)
-        assertTrue(SettingsPreferences.MAX_HINT_INVENTORY >= SettingsPreferences.DEFAULT_HINT_INVENTORY)
-        assertEquals(7, GameRepository.STORE_ITEMS.size)
+    fun `store items remove coin hints and AdMob test IDs are configured`() {
+        assertEquals(5, GameRepository.STORE_ITEMS.size)
+        assertTrue(GameRepository.STORE_ITEMS.none { it.title.contains("Hint", ignoreCase = true) })
         assertEquals(12, GameRepository.ACHIEVEMENTS.size)
         assertEquals(7, GameRepository.DAILY_LOGIN_REWARDS.size)
+
+        assertTrue(AdMobConfig.bannerAdUnitId.startsWith("ca-app-pub-"))
+        assertTrue(AdMobConfig.interstitialAdUnitId.startsWith("ca-app-pub-"))
+        assertTrue(AdMobConfig.rewardedAdUnitId.startsWith("ca-app-pub-"))
+    }
+
+    @Test
+    fun `interstitial ad flow adapts to Wi-Fi, mobile data, offline mode, and blocks duplicates`() {
+        val checker = FakeConnectivityChecker(connected = true, transport = NetworkTransport.WIFI)
+        val policy = AdFlowPolicy(checker)
+
+        // 1. Complete level with Wi-Fi ON -> allows exactly one interstitial
+        assertTrue(policy.tryBeginInterstitialForCompletedLevel(1))
+        // Duplicate while active is blocked
+        assertFalse(policy.tryBeginInterstitialForCompletedLevel(1))
+        policy.endInterstitial()
+        // Same completed level cannot trigger another interstitial (e.g. background resume or double-tap)
+        assertFalse(policy.tryBeginInterstitialForCompletedLevel(1))
+
+        // 2. Complete next level with Mobile Data ON -> allows interstitial
+        checker.setConnection(connected = true, transport = NetworkTransport.CELLULAR)
+        policy.onLevelStarted(2)
+        assertTrue(policy.tryBeginInterstitialForCompletedLevel(2))
+        policy.endInterstitial()
+
+        // 3. Complete level with Internet OFF -> skips interstitial immediately
+        checker.setConnection(connected = false, transport = NetworkTransport.NONE)
+        policy.onLevelStarted(3)
+        assertFalse(policy.tryBeginInterstitialForCompletedLevel(3))
+
+        // 4. Reconnect -> resumes allowing interstitial on newly completed level
+        checker.setConnection(connected = true, transport = NetworkTransport.WIFI)
+        assertTrue(policy.tryBeginInterstitialForCompletedLevel(3))
+        policy.endInterstitial()
+    }
+
+    @Test
+    fun `rewarded hint policy requires online connection, valid target, and blocks duplicate requests`() {
+        val checker = FakeConnectivityChecker(connected = false, transport = NetworkTransport.NONE)
+        val policy = AdFlowPolicy(checker)
+
+        // Offline blocks rewarded hint with clear reason
+        val (offlineAllowed, offlineMsg) = policy.canStartRewardedHint(hasValidTarget = true)
+        assertFalse(offlineAllowed)
+        assertTrue(!offlineMsg.isNullOrBlank())
+
+        // No remaining differences never opens rewarded ad or wastes a hint
+        checker.setConnection(connected = true, transport = NetworkTransport.CELLULAR)
+        val (noTargetAllowed, noTargetMsg) = policy.canStartRewardedHint(hasValidTarget = false)
+        assertFalse(noTargetAllowed)
+        assertTrue(!noTargetMsg.isNullOrBlank())
+
+        // Online with valid target allows one active request at a time
+        val (onlineAllowed, onlineMsg) = policy.canStartRewardedHint(hasValidTarget = true)
+        assertTrue(onlineAllowed)
+        assertNull(onlineMsg)
+
+        // Duplicate tap while rewarded ad is already active is rejected
+        val (dupAllowed, _) = policy.canStartRewardedHint(hasValidTarget = true)
+        assertFalse(dupAllowed)
+
+        // After dismissal or early close, another request can proceed
+        policy.endRewardedHint()
+        val (retryAllowed, _) = policy.canStartRewardedHint(hasValidTarget = true)
+        assertTrue(retryAllowed)
+        policy.endRewardedHint()
     }
 }

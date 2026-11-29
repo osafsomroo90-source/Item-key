@@ -25,7 +25,6 @@ import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.MonetizationOn
 import androidx.compose.material.icons.filled.Palette
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -44,6 +43,7 @@ import com.example.data.model.StoreItem
 import com.example.data.model.StoreItemId
 import com.example.data.repository.GameRepository
 import com.example.engine.BillingUiState
+import com.example.ui.components.AdBannerBar
 import com.example.ui.components.CreamScreenBackground
 import com.example.ui.components.CreamTopBar
 import com.example.ui.components.GoldPrimaryButton
@@ -63,7 +63,7 @@ import java.util.Locale
 @Composable
 fun StoreScreen(
     profile: PlayerProfileEntity,
-    hintInventory: Int,
+    isOnline: Boolean,
     billingState: BillingUiState,
     onPurchaseItem: (StoreItemId, Activity?) -> Unit,
     onBack: () -> Unit
@@ -106,7 +106,7 @@ fun StoreScreen(
                                 color = SoftBeige
                             ) {
                                 Text(
-                                    text = "Hints: $hintInventory",
+                                    text = "Free Hints: Watch Ad",
                                     style = MaterialTheme.typography.labelLarge.copy(color = DarkBrown),
                                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                                 )
@@ -172,6 +172,8 @@ fun StoreScreen(
 
                 item { Spacer(modifier = Modifier.height(14.dp)) }
             }
+
+            AdBannerBar(isOnline = isOnline)
         }
     }
 }
@@ -185,7 +187,6 @@ private fun StoreItemRow(
     onClick: () -> Unit
 ) {
     val icon = when (item.id) {
-        StoreItemId.HINT_1, StoreItemId.HINTS_5 -> Icons.Default.Search
         StoreItemId.GOLDEN_MAGNIFIER -> Icons.Default.AutoAwesome
         StoreItemId.ROYAL_THEME -> Icons.Default.Palette
         else -> Icons.Default.MonetizationOn

@@ -9,7 +9,6 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.data.model.ComparisonLayout
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 private val Context.dataStore by preferencesDataStore(name = "game_settings")
@@ -31,12 +30,6 @@ class SettingsPreferences(private val context: Context) {
         val DEFAULT_LAYOUT = stringPreferencesKey("default_layout")
         val MUSIC_VOLUME = floatPreferencesKey("music_volume")
         val SFX_VOLUME = floatPreferencesKey("sfx_volume")
-        val HINT_INVENTORY = intPreferencesKey("hint_inventory")
-    }
-
-    companion object {
-        const val DEFAULT_HINT_INVENTORY = 3
-        const val MAX_HINT_INVENTORY = 99
     }
 
     val settingsFlow: Flow<GameSettings> = context.dataStore.data.map { prefs ->
@@ -51,37 +44,6 @@ class SettingsPreferences(private val context: Context) {
             musicVolume = prefs[Keys.MUSIC_VOLUME] ?: 0.55f,
             sfxVolume = prefs[Keys.SFX_VOLUME] ?: 0.85f
         )
-    }
-
-    val hintInventoryFlow: Flow<Int> = context.dataStore.data.map { prefs ->
-        (prefs[Keys.HINT_INVENTORY] ?: DEFAULT_HINT_INVENTORY).coerceIn(0, MAX_HINT_INVENTORY)
-    }
-
-    suspend fun getHintInventoryOnce(): Int {
-        return hintInventoryFlow.first()
-    }
-
-    suspend fun consumeHint(): Boolean {
-        var consumed = false
-        context.dataStore.edit { prefs ->
-            val current = (prefs[Keys.HINT_INVENTORY] ?: DEFAULT_HINT_INVENTORY).coerceIn(0, MAX_HINT_INVENTORY)
-            if (current > 0) {
-                prefs[Keys.HINT_INVENTORY] = current - 1
-                consumed = true
-            }
-        }
-        return consumed
-    }
-
-    suspend fun replenishHints(amount: Int): Int {
-        if (amount <= 0) return getHintInventoryOnce()
-        var updated = 0
-        context.dataStore.edit { prefs ->
-            val current = (prefs[Keys.HINT_INVENTORY] ?: DEFAULT_HINT_INVENTORY).coerceIn(0, MAX_HINT_INVENTORY)
-            updated = (current + amount).coerceAtMost(MAX_HINT_INVENTORY)
-            prefs[Keys.HINT_INVENTORY] = updated
-        }
-        return updated
     }
 
     suspend fun setSoundEnabled(enabled: Boolean) {

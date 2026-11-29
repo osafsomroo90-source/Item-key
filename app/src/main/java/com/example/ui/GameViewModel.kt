@@ -22,9 +22,12 @@ import com.example.data.model.StoreItemId
 import com.example.data.repository.GameRepository
 import com.example.data.repository.LevelCompletionResult
 import com.example.data.repository.PurchaseOutcome
+import com.example.engine.AdManager
 import com.example.engine.AudioController
 import com.example.engine.BillingUiState
 import com.example.engine.LevelGenerator
+import com.example.engine.NetworkMonitor
+import com.example.engine.NetworkStatus
 import com.example.engine.PhotoCatalogLoader
 import com.example.engine.PhotoDiffEngine
 import com.example.engine.PlayBillingManager
@@ -74,7 +77,8 @@ data class ActiveGameplayState(
     val mistakes: Int = 0,
     val hintsUsed: Int = 0,
     val layout: ComparisonLayout = ComparisonLayout.VERTICAL_STACK,
-    val showHintConfirmation: Boolean = false,
+    val isLoadingHintAd: Boolean = false,
+    val isPreparingNextLevel: Boolean = false,
     val wrongTap: WrongTapFeedback? = null,
     val bursts: List<DiscoveryBurst> = emptyList()
 )
@@ -87,6 +91,10 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     val catalogLoader = PhotoCatalogLoader(application)
     private val packDownloader = PuzzlePackDownloader(application)
     val audio = AudioController(application)
+    val networkMonitor = NetworkMonitor(application)
+    val adManager = AdManager(application, networkMonitor)
+
+    val networkStatus: StateFlow<NetworkStatus> = networkMonitor.status
 
     val billingManager = PlayBillingManager(application) { coins ->
         viewModelScope.launch {
@@ -101,9 +109,6 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     val settings: StateFlow<GameSettings> = repository.settingsFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), GameSettings())
-
-    val hintInventory: StateFlow<Int> = repository.hintInventoryFlow
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), SettingsPreferences.DEFAULT_HINT_INVENTORY)
 
     val allProgress: StateFlow<Map<Int, LevelProgressEntity>> = repository.allProgressFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
@@ -170,8 +175,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             val prof = repository.ensureInitialized()
 
             _loadingProgress.value = 0.25f
-            _loadingStatus.value = "Initializing audio studio..."
+            _loadingStatus.value = "Initializing audio & ad services..."
             audio.init()
+            adManager.ensureInitialized()
             billingManager.connect()
 
             _loadingProgress.value = 0.45f
@@ -219,6 +225,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             }
 
             hintTimeoutJob?.cancel()
+            adManager.cancelPendingRewardedLoad()
+            adManager.onLevelStarted(clampedLevel)
             stopLevelTimer()
             _gameplay.value = ActiveGameplayState(
                 phase = GameplayPhase.LoadingLevel(clampedLevel, 0.25f),
@@ -322,6 +330,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                         mistakes = newState.mistakes,
                         hintsUsed = newState.hintsUsed
                     )
+                    if (networkMonitor.isOnlineNow()) {
+                        adManager.preloadInterstitial()
+                    }
                     audio.playVictory()
                     delay(450L)
                     audio.playCoin()
@@ -373,70 +384,90 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun openHintConfirmation() {
+    fun requestFreeHint(activity: Activity?) {
         audio.playTap()
-        val state = _gameplay.value
-        if (state.phase != GameplayPhase.Playing) return
-        val hasRemaining = state.levelSpec?.differences?.any { !it.found } == true
-        if (!hasRemaining) return
-        _gameplay.value = state.copy(showHintConfirmation = true)
-    }
+        val startState = _gameplay.value
+        val startLevelNumber = startState.levelSpec?.levelNumber ?: return
+        if (startState.phase != GameplayPhase.Playing) return
 
-    fun dismissHintConfirmation() {
-        _gameplay.value = _gameplay.value.copy(showHintConfirmation = false)
-    }
+        adManager.requestRewardedHint(
+            activity = activity,
+            hasValidTarget = {
+                val cur = _gameplay.value
+                cur.phase == GameplayPhase.Playing &&
+                    cur.levelSpec?.levelNumber == startLevelNumber &&
+                    cur.levelSpec.differences.any { !it.found }
+            },
+            onLoadingChanged = { loading ->
+                _gameplay.value = _gameplay.value.copy(isLoadingHintAd = loading)
+            },
+            onRewardEarned = {
+                val curState = _gameplay.value
+                val curSpec = curState.levelSpec ?: return@requestRewardedHint
+                if (curSpec.levelNumber != startLevelNumber) return@requestRewardedHint
+                val target = curSpec.differences.firstOrNull { !it.found && !it.hintHighlighted }
+                    ?: curSpec.differences.firstOrNull { !it.found }
+                    ?: return@requestRewardedHint
 
-    fun confirmUseHint(replenishWithCoinsIfEmpty: Boolean = false) {
-        val state = _gameplay.value
-        val spec = state.levelSpec ?: return
-        val target = spec.differences.firstOrNull { !it.found && !it.hintHighlighted }
-            ?: spec.differences.firstOrNull { !it.found }
-            ?: return
+                audio.playCoin()
+                val updatedDiffs = curSpec.differences.map { d ->
+                    if (d.id == target.id) d.copy(hintHighlighted = true)
+                    else d.copy(hintHighlighted = false)
+                }
+                _gameplay.value = curState.copy(
+                    levelSpec = curSpec.copy(differences = updatedDiffs),
+                    hintsUsed = curState.hintsUsed + 1,
+                    isLoadingHintAd = false
+                )
+                viewModelScope.launch {
+                    repository.recordAdRewardedHintUsed()
+                }
 
-        viewModelScope.launch {
-            val outcome = if (hintInventory.value > 0) {
-                repository.useHintFromDataStore()
-            } else if (replenishWithCoinsIfEmpty) {
-                repository.replenishHintAndUse(state.hintsUsed)
-            } else {
-                PurchaseOutcome.Failure("No hints left in inventory.")
-            }
-            when (outcome) {
-                is PurchaseOutcome.Success -> {
-                    audio.playCoin()
-                    val updatedDiffs = spec.differences.map { d ->
-                        if (d.id == target.id) d.copy(hintHighlighted = true)
-                        else d.copy(hintHighlighted = false)
-                    }
-                    _gameplay.value = state.copy(
-                        levelSpec = spec.copy(differences = updatedDiffs),
-                        hintsUsed = state.hintsUsed + 1,
-                        showHintConfirmation = false
-                    )
-                    // Highlight one difference clearly for 10 seconds (or until found)
-                    hintTimeoutJob?.cancel()
-                    hintTimeoutJob = viewModelScope.launch {
-                        delay(10_000L)
-                        val curSpec = _gameplay.value.levelSpec ?: return@launch
+                hintTimeoutJob?.cancel()
+                hintTimeoutJob = viewModelScope.launch {
+                    delay(12_000L)
+                    val latestSpec = _gameplay.value.levelSpec ?: return@launch
+                    if (latestSpec.levelNumber == startLevelNumber) {
                         _gameplay.value = _gameplay.value.copy(
-                            levelSpec = curSpec.copy(
-                                differences = curSpec.differences.map {
+                            levelSpec = latestSpec.copy(
+                                differences = latestSpec.differences.map {
                                     if (it.id == target.id) it.copy(hintHighlighted = false) else it
                                 }
                             )
                         )
                     }
                 }
-                is PurchaseOutcome.Failure -> {
-                    _gameplay.value = state.copy(showHintConfirmation = false)
-                    _toastMessages.emit(outcome.reason)
+            },
+            onNoReward = { message ->
+                if (!message.isNullOrBlank()) {
+                    viewModelScope.launch { _toastMessages.emit(message) }
                 }
             }
-        }
+        )
     }
 
-    fun nextHintCoinCost(): Int {
-        return repository.computeHintCost(_gameplay.value.hintsUsed, profile.value.hasGoldenMagnifier)
+    fun cancelPendingHintAd() {
+        adManager.cancelPendingRewardedLoad()
+        _gameplay.value = _gameplay.value.copy(isLoadingHintAd = false)
+    }
+
+    fun proceedToNextLevel(activity: Activity?, nextLevelNumber: Int) {
+        val state = _gameplay.value
+        if (state.isPreparingNextLevel) return
+        val completedLevel = (state.phase as? GameplayPhase.Completed)?.result?.levelNumber
+            ?: state.levelSpec?.levelNumber
+            ?: nextLevelNumber - 1
+
+        adManager.showInterstitialAfterLevel(
+            activity = activity,
+            completedLevel = completedLevel,
+            onLoadingChanged = { loading ->
+                _gameplay.value = _gameplay.value.copy(isPreparingNextLevel = loading)
+            },
+            onProceedToNext = {
+                startLevel(nextLevelNumber)
+            }
+        )
     }
 
     fun purchaseStoreItem(itemId: StoreItemId, activity: Activity?) {
@@ -522,6 +553,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     fun exitGameplay() {
         hintTimeoutJob?.cancel()
+        adManager.cancelPendingRewardedLoad()
         stopLevelTimer()
         _gameplay.value = ActiveGameplayState(phase = GameplayPhase.Idle)
     }
@@ -562,6 +594,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         super.onCleared()
         hintTimeoutJob?.cancel()
         stopLevelTimer()
+        adManager.release()
+        networkMonitor.release()
         audio.release()
         billingManager.endConnection()
         catalogLoader.clearMemoryCache()

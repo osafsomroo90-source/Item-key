@@ -19,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
@@ -74,8 +75,9 @@ class MainActivity : ComponentActivity() {
             val catalog by viewModel.catalog.collectAsStateWithLifecycle()
             val puzzlePacks by viewModel.puzzlePacks.collectAsStateWithLifecycle()
             val packProgress by viewModel.packDownloadProgress.collectAsStateWithLifecycle()
-            val hintInventory by viewModel.hintInventory.collectAsStateWithLifecycle()
+            val networkStatus by viewModel.networkStatus.collectAsStateWithLifecycle()
             val gameplayState by viewModel.gameplay.collectAsStateWithLifecycle()
+            val activity = LocalContext.current as? android.app.Activity
 
             val snackbarHostState = remember { SnackbarHostState() }
             LaunchedEffect(Unit) {
@@ -124,6 +126,7 @@ class MainActivity : ComponentActivity() {
                                 profile = profile,
                                 completedLevels = completedCount,
                                 totalStars = totalStars,
+                                isOnline = networkStatus.isConnected,
                                 catalog = catalog,
                                 catalogLoader = viewModel.catalogLoader,
                                 onContinueLevel = { lvl ->
@@ -181,17 +184,15 @@ class MainActivity : ComponentActivity() {
                                 state = gameplayState,
                                 profile = profile,
                                 settings = settings,
-                                hintInventory = hintInventory,
-                                nextHintCoinCost = viewModel.nextHintCoinCost(),
+                                isOnline = networkStatus.isConnected,
                                 onPhotoTapped = { nx, ny, onMod -> viewModel.onPhotoTapped(nx, ny, onMod) },
                                 onToggleLayout = { viewModel.toggleComparisonLayout() },
                                 onPause = { viewModel.pauseGame() },
                                 onResume = { viewModel.resumeGame() },
                                 onRestart = { lvl -> viewModel.startLevel(lvl) },
-                                onOpenHintConfirm = { viewModel.openHintConfirmation() },
-                                onDismissHintConfirm = { viewModel.dismissHintConfirmation() },
-                                onConfirmHint = { replenish -> viewModel.confirmUseHint(replenish) },
-                                onNextLevel = { nextLvl -> viewModel.startLevel(nextLvl) },
+                                onRequestFreeHint = { viewModel.requestFreeHint(activity) },
+                                onCancelPendingHintAd = { viewModel.cancelPendingHintAd() },
+                                onNextLevel = { nextLvl -> viewModel.proceedToNextLevel(activity, nextLvl) },
                                 onOpenStore = { navController.navigate(RouteStore) },
                                 onToggleSound = { viewModel.setSoundEnabled(it) },
                                 onToggleMusic = { viewModel.setMusicEnabled(it) },
@@ -205,7 +206,7 @@ class MainActivity : ComponentActivity() {
                         composable<RouteStore> {
                             StoreScreen(
                                 profile = profile,
-                                hintInventory = hintInventory,
+                                isOnline = networkStatus.isConnected,
                                 billingState = billingState,
                                 onPurchaseItem = { id, act -> viewModel.purchaseStoreItem(id, act) },
                                 onBack = { navController.popBackStack() }

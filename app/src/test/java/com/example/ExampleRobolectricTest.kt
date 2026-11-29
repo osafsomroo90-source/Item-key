@@ -91,12 +91,6 @@ class ExampleRobolectricTest {
         assertEquals(5, initial.lives)
         assertEquals(1200, initial.coins)
 
-        // Hint pricing: 500 -> 1000 -> 2000 -> 4000
-        assertEquals(500, repo.computeHintCost(0, false))
-        assertEquals(1000, repo.computeHintCost(1, false))
-        assertEquals(2000, repo.computeHintCost(2, false))
-        assertEquals(4000, repo.computeHintCost(3, false))
-
         // Losing a life decrements lives without a regeneration timer; resetting restores 5 hearts
         val afterWrong = repo.recordTap(correct = false)
         assertEquals(4, afterWrong.lives)
@@ -106,8 +100,11 @@ class ExampleRobolectricTest {
         assertEquals(5, resetLives.lives)
         assertEquals(0L, resetLives.lastLifeTimestampMs)
 
-        // DataStore hint consumption decrements inventory
-        assertTrue(repo.useHintFromDataStore() is PurchaseOutcome.Success)
+        // Ad-rewarded hint increments hint stats without deducting coins or lives
+        val afterAdHint = repo.recordAdRewardedHintUsed()
+        assertEquals(1200, afterAdHint.coins)
+        assertEquals(5, afterAdHint.lives)
+        assertEquals(1, afterAdHint.totalHintsUsed)
 
         // Daily login reward prevents duplicate claim on same day
         val claim1 = repo.claimDailyLoginReward()

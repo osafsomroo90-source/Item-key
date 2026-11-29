@@ -71,26 +71,9 @@ class GameRepository(
 
         val STORE_ITEMS = listOf(
             StoreItem(
-                id = StoreItemId.HINT_1,
-                title = "1 Stored Hint",
-                subtitle = "Use anytime without escalating hint price",
-                coinCost = 1500,
-                iapProductId = null,
-                iapDisplayPrice = null
-            ),
-            StoreItem(
-                id = StoreItemId.HINTS_5,
-                title = "5 Stored Hints",
-                subtitle = "Five detective hints (saves 1,500 coins)",
-                coinCost = 6000,
-                iapProductId = null,
-                iapDisplayPrice = null,
-                badge = "BEST DEAL"
-            ),
-            StoreItem(
                 id = StoreItemId.GOLDEN_MAGNIFIER,
                 title = "Premium Golden Magnifier",
-                subtitle = "Permanent 25% discount on all coin hints + ornate lens",
+                subtitle = "Permanent ornate golden magnifying lens for gameplay",
                 coinCost = 25_000,
                 iapProductId = null,
                 iapDisplayPrice = null,
@@ -135,7 +118,6 @@ class GameRepository(
 
     val profileFlow: Flow<PlayerProfileEntity> = dao.observeProfile().map { it ?: PlayerProfileEntity() }
     val settingsFlow: Flow<GameSettings> = prefs.settingsFlow
-    val hintInventoryFlow: Flow<Int> = prefs.hintInventoryFlow
     val allProgressFlow: Flow<Map<Int, LevelProgressEntity>> =
         dao.observeAllLevelProgress().map { list -> list.associateBy { it.levelNumber } }
     val completedCountFlow: Flow<Int> = dao.observeCompletedCount()
@@ -191,12 +173,6 @@ class GameRepository(
         return updated
     }
 
-    fun computeHintCost(hintsUsedInLevel: Int, hasGoldenMagnifier: Boolean): Int {
-        // Replenishment cost when DataStore hint inventory is empty
-        val base = 500 * (1 shl hintsUsedInLevel.coerceIn(0, 8))
-        return if (hasGoldenMagnifier) (base * 3) / 4 else base
-    }
-
     suspend fun recordTap(correct: Boolean): PlayerProfileEntity {
         val current = syncDailyStateOnly()
         val updated = if (correct) {
@@ -226,36 +202,13 @@ class GameRepository(
         return updated
     }
 
-    suspend fun useHintFromDataStore(): PurchaseOutcome {
+    suspend fun recordAdRewardedHintUsed(): PlayerProfileEntity {
         val current = syncDailyStateOnly()
-        val consumed = prefs.consumeHint()
-        if (!consumed) {
-            return PurchaseOutcome.Failure("No hints left in your inventory. Replenish hints to continue.")
-        }
-        dao.upsertProfile(
-            current.copy(totalHintsUsed = current.totalHintsUsed + 1)
+        val updated = current.copy(
+            totalHintsUsed = current.totalHintsUsed + 1
         )
-        return PurchaseOutcome.Success("Hint activated!")
-    }
-
-    suspend fun replenishHintAndUse(hintsUsedSoFar: Int): PurchaseOutcome {
-        val current = syncDailyStateOnly()
-        val cost = computeHintCost(hintsUsedSoFar, current.hasGoldenMagnifier)
-        if (current.coins < cost) {
-            return PurchaseOutcome.Failure("Need $cost coins to replenish a hint (you have ${current.coins}).")
-        }
-        prefs.replenishHints(1)
-        val consumed = prefs.consumeHint()
-        if (!consumed) {
-            return PurchaseOutcome.Failure("Unable to activate hint.")
-        }
-        dao.upsertProfile(
-            current.copy(
-                coins = current.coins - cost,
-                totalHintsUsed = current.totalHintsUsed + 1
-            )
-        )
-        return PurchaseOutcome.Success("Replenished & used 1 hint (-$cost coins)")
+        dao.upsertProfile(updated)
+        return updated
     }
 
     suspend fun completeLevel(
@@ -367,14 +320,6 @@ class GameRepository(
         }
 
         val updated = when (itemId) {
-            StoreItemId.HINT_1 -> {
-                prefs.replenishHints(1)
-                current.copy(coins = current.coins - cost)
-            }
-            StoreItemId.HINTS_5 -> {
-                prefs.replenishHints(5)
-                current.copy(coins = current.coins - cost)
-            }
             StoreItemId.GOLDEN_MAGNIFIER -> current.copy(
                 coins = current.coins - cost,
                 hasGoldenMagnifier = true
@@ -411,10 +356,6 @@ class GameRepository(
         val isConsecutive = current.lastDailyClaimEpochDay == today - 1L
         val nextStreak = if (isConsecutive) (current.dailyLoginStreak % 7) + 1 else 1
         val rewardCoins = DAILY_LOGIN_REWARDS[(nextStreak - 1).coerceIn(0, 6)]
-        val bonusHint = if (nextStreak == 7) 1 else 0
-        if (bonusHint > 0) {
-            prefs.replenishHints(bonusHint)
-        }
 
         val updated = current.copy(
             coins = current.coins + rewardCoins,
@@ -424,10 +365,7 @@ class GameRepository(
         )
         dao.upsertProfile(updated)
         checkAndUnlockAchievements(updated, null, null)
-        return PurchaseOutcome.Success(
-            if (bonusHint > 0) "Day 7 Grand Reward: +$rewardCoins coins & +1 Hint!"
-            else "Day $nextStreak Reward: +$rewardCoins coins!"
-        )
+        return PurchaseOutcome.Success("Day $nextStreak Reward: +$rewardCoins coins!")
     }
 
     suspend fun claimDailyChallenge(challengeIndex: Int): PurchaseOutcome {

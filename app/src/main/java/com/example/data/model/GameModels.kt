@@ -112,8 +112,6 @@ enum class StoreItemId {
     COINS_1000_IAP,
     COINS_5000_IAP,
     COINS_10000_IAP,
-    HINT_1,
-    HINTS_5,
     GOLDEN_MAGNIFIER,
     ROYAL_THEME
 }

@@ -21,6 +21,24 @@ android {
     versionName = "1.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+    val admobAppId = System.getenv("ADMOB_APP_ID")
+      ?: (project.findProperty("ADMOB_APP_ID") as? String)
+      ?: "ca-app-pub-3940256099942544~3347511713"
+    val admobBannerId = System.getenv("ADMOB_BANNER_AD_UNIT_ID")
+      ?: (project.findProperty("ADMOB_BANNER_AD_UNIT_ID") as? String)
+      ?: "ca-app-pub-3940256099942544/9214589741"
+    val admobInterstitialId = System.getenv("ADMOB_INTERSTITIAL_AD_UNIT_ID")
+      ?: (project.findProperty("ADMOB_INTERSTITIAL_AD_UNIT_ID") as? String)
+      ?: "ca-app-pub-3940256099942544/1033173712"
+    val admobRewardedId = System.getenv("ADMOB_REWARDED_AD_UNIT_ID")
+      ?: (project.findProperty("ADMOB_REWARDED_AD_UNIT_ID") as? String)
+      ?: "ca-app-pub-3940256099942544/5224354917"
+
+    manifestPlaceholders["admobAppId"] = admobAppId
+    buildConfigField("String", "ADMOB_BANNER_AD_UNIT_ID", "\"$admobBannerId\"")
+    buildConfigField("String", "ADMOB_INTERSTITIAL_AD_UNIT_ID", "\"$admobInterstitialId\"")
+    buildConfigField("String", "ADMOB_REWARDED_AD_UNIT_ID", "\"$admobRewardedId\"")
   }
 
   // Do not remove or modify these signingConfigs. They are necessary for building, installing,
@@ -109,6 +127,7 @@ dependencies {
   implementation(libs.coil.compose)
   implementation(libs.kotlinx.serialization.json)
   implementation(libs.billing.ktx)
+  implementation(libs.play.services.ads)
   // implementation(libs.converter.moshi)
   // implementation(libs.firebase.ai)
   // Uncomment to use Firestore:

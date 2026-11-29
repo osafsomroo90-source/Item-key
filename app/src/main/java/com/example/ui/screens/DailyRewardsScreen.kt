@@ -145,7 +145,6 @@ fun DailyRewardsScreen(
                                             coins = GameRepository.DAILY_LOGIN_REWARDS[day - 1],
                                             claimed = day < nextDayNumber || (alreadyClaimedToday && day <= nextDayNumber),
                                             isTodayTarget = !alreadyClaimedToday && day == nextDayNumber,
-                                            extraNote = if (day == 7) "+1 Hint" else null,
                                             modifier = Modifier.weight(1f)
                                         )
                                     }

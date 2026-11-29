@@ -60,6 +60,7 @@ import com.example.data.model.DifficultyTier
 import com.example.data.model.PhotoEntry
 import com.example.engine.LevelGenerator
 import com.example.engine.PhotoCatalogLoader
+import com.example.ui.components.AdBannerBar
 import com.example.ui.components.CoinPill
 import com.example.ui.components.CreamScreenBackground
 import com.example.ui.components.CreamSecondaryButton
@@ -81,6 +82,7 @@ fun MainMenuScreen(
     profile: PlayerProfileEntity,
     completedLevels: Int,
     totalStars: Int,
+    isOnline: Boolean,
     catalog: List<PhotoEntry>,
     catalogLoader: PhotoCatalogLoader,
     onContinueLevel: (Int) -> Unit,
@@ -111,11 +113,17 @@ fun MainMenuScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .systemBarsPadding()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 18.dp, vertical = 14.dp),
+                .systemBarsPadding(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 18.dp, vertical = 14.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
             Column(
                 modifier = Modifier.widthIn(max = 560.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
@@ -298,7 +306,7 @@ fun MainMenuScreen(
                 ) {
                     MenuActionTile(
                         title = "Store",
-                        subtitle = "Hints & Upgrades",
+                        subtitle = "Coins & Upgrades",
                         icon = Icons.Default.Storefront,
                         badge = null,
                         onClick = onOpenStore,
@@ -354,6 +362,9 @@ fun MainMenuScreen(
 
                 Spacer(modifier = Modifier.height(16.dp))
             }
+            }
+
+            AdBannerBar(isOnline = isOnline)
         }
     }
 }
