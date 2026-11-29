@@ -110,7 +110,7 @@ fun StatisticsScreen(
                             StatRow("Current Coins", String.format(Locale.US, "%,d", profile.coins))
                             StatRow("Lifetime Coins Earned", String.format(Locale.US, "%,d", profile.totalCoinsEarned))
                             StatRow("Hints Used", "${profile.totalHintsUsed}")
-                            StatRow("Golden Magnifier", if (profile.hasGoldenMagnifier) "Owned (25% Off Hints)" else "Not Owned")
+                            StatRow("Golden Magnifier", if (profile.hasGoldenMagnifier) "Owned (Ornate Gold Lens)" else "Not Owned")
                             StatRow("Royal Velvet Theme", if (profile.hasRoyalTheme) "Unlocked" else "Locked")
                         }
                     }
